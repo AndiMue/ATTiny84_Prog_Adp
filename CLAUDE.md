@@ -193,3 +193,23 @@ Ordner `fertigung/seitenrichtig/` und `fertigung/gespiegelt/`:
 3. Eigenen Footprint mit verlängerten SOIC-Pads anlegen (gemeinsam)
 4. Footprints zuordnen, Platine: Umriss, Platzierung, Routing (User), DRC
 5. Fertigungsdateien (s. o.), danach 3D-Rahmen/Niederhalter
+
+## Aktueller Stand (02.12.2026, Pause)
+
+- Schaltplan fertig, ERC 0 Fehler. Netzlabels MISO/MOSI/SCK/RST/CLK,
+  unbenutzte Pins 3, 5, 10–13 mit Nicht-verbunden-Markierung.
+- Eigener Footprint `ATtiny84_Adapter:SOIC-14_Aufdrueck` (Projektbibliothek
+  `ATtiny84_Adapter.pretty`, eingetragen in `fp-lib-table`): Pads 2,95 × 0,6 mm
+  bei x = ±2,975; Silk-Rahmen ±4,8 × ±5,8 (0,25), Pin-1-Punkt (−2,975/−5,0)
+  r 0,4 gefüllt; Courtyard ±5,05 × ±6,05; REF bei (0/−7).
+- Footprints zugeordnet (0805 HandSolder, JST B6B-ZR-SM4-TF, PinHeader 2x03
+  und 1x02, TestPoint_Pad_D2.0mm, Oscillator_DIP-8), Platine aus Schaltplan
+  aktualisiert (12 Bauteile).
+- Netzklassen: Default 0,3/0,4, Power 0,3/0,6. **Offen:** Zuweisung `+5V` und
+  `GND` stand noch auf Default → auf Power umstellen.
+- **Nächster Schritt:** Grobplatzierung (U1 mit ~5 mm Freiraum, C1 über dem
+  Chip zwischen Pin 1 und 14, Y1/J2/JP1 mit F auf die Unterseite, J1/J2 an den
+  Rand), dann Umriss (Edge.Cuts) und Befestigungslöcher H1/H2 (noch nicht im
+  Schaltplan; als `Mechanical:MountingHole` ergänzen oder nur auf der Platine).
+- Lötaugen der bedrahteten Teile (1,6–1,7 mm) auf der Platine auf ≥ 2,0 mm
+  vergrößern. Beschriftungstexte auf ≥ 1,2 mm Höhe bringen.
